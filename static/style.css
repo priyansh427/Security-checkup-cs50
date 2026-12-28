@@ -1,0 +1,132 @@
+
+body {
+    font-family: Arial, sans-serif;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px;
+    line-height: 1.5;
+    background: #F7F9FC;
+    color: #14213D;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+h1 {
+    color: #14213D;
+    font-size: 2.5rem;
+    text-align: center;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #2563EB;
+}
+
+nav {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+a {
+    color: #2563EB;
+}
+
+input, button {
+    font: inherit;
+    padding: 8px 12px;
+}
+
+button {
+    background: #2563EB;
+    color: #FFFFFF;
+    border: 1px solid #2563EB;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1D4ED8;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #DCE3ED;
+    margin: 24px 0;
+}
+
+.card {
+    background: #FFFFFF;
+    border: 1px solid #DCE3ED;
+    border-top: 4px solid #2563EB;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(20, 33, 61, 0.06);
+    overflow-wrap: anywhere;
+}
+
+nav a {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid #DCE3ED;
+    border-radius: 20px;
+    background: #FFFFFF;
+    color: #14213D;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background: #2563EB;
+    color: #FFFFFF;
+    border-color: #2563EB;
+}
+
+label {
+    margin-right: 20px;
+    cursor: pointer;
+}
+
+.correct {
+    border-left: 6px solid #0A8A50;
+}
+
+.wrong {
+    border-left: 6px solid #DC2626;
+}
+
+button.right-btn,
+button.right-btn:hover {
+    background: #0A8A50;
+    border-color: #0A8A50;
+    color: #FFFFFF;
+}
+
+button.wrong-btn,
+button.wrong-btn:hover {
+    background: #DC2626;
+    border-color: #DC2626;
+    color: #FFFFFF;
+}
+
+form input {
+    max-width: 100%;
+}
+
+form button {
+    margin-top: 8px;
+}
+
+input {
+    background: #FFFFFF;
+    color: #14213D;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+}
+
+input:focus {
+    outline: 2px solid #2563EB;
+    border-color: #2563EB;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: #2563EB;
+}

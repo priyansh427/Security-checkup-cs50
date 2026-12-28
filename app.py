@@ -1,7 +1,8 @@
 import hashlib
 import requests
 
-from flask import Flask, render_template, request
+from questions import QUESTIONS
+from flask import Flask, render_template, request, jsonify
 
 app = Flask(__name__)
 
@@ -35,3 +36,16 @@ def check():
         return render_template("check.html", message=f"found {count} times in breaches. Consider Changing it!")
 
     return render_template("check.html", message="Not found in known breaches. Way to go!")
+
+
+@app.route("/quiz", methods=["GET", "POST"])
+def quiz():
+    return render_template("quiz.html", questions=QUESTIONS) 
+
+
+@app.route("/check-answer")
+def check_answer():
+    for q in QUESTIONS:
+        if q["id"] == request.args.get("id"):
+            return jsonify(correct=request.args.get("choice") == q["answer"], why=q["why"])
+    return jsonify(error="Unknown question"), 404

@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block body %}
+    <p>Score: <span id="score">0</span> / {{ questions | length }}</p>
+
+    {% for q in questions %}
+        <div class="card" data-id="{{ q.id}}">
+            <p><strong>From:</strong> {{ q.sender }}<br>
+            <strong>Subject:</strong> {{ q.subject }}</p>
+            <p>{{ q.body }}</p>
+            <button type="button" value="phishing">Phishing</button>
+            <button type="button" value="safe">Safe</button>
+            <p class="why"></p>
+        </div>
+    {% endfor %}
+
+    <a href="/quiz">Try again</a>
+
+    <script>
+        let score = 0;
+        document.querySelectorAll('.card').forEach(card => {
+            const buttons = card.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.addEventListener('click', async () => {
+                    buttons.forEach(b => b.disabled = true);
+                    const response = await fetch(`/check-answer?id=${card.dataset.id}&choice=${button.value}`);
+                    const data = await response.json();
+                    button.classList.add(data.correct ? 'right-btn' : 'wrong-btn');
+                    card.querySelector('.why').textContent = (data.correct ? 'Correct! ' : 'Wrong. ') + data.why;
+                    if (data.correct) {
+                        score++;
+                        document.querySelector('#score').textContent = score;
+                    }
+                });
+            });
+        });
+    </script>
+{% endblock %}

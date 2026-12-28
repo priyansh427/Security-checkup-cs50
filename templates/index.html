@@ -1,14 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <title>Security Checkup</title>
-</head>
-<body>
-    <h1>Security Checkup</h1>
+{% extends "layout.html" %}
+
+{% block body %}
+    <div class="card">
+    <h2>Has your password been leaked?</h2>
+    <p>Check whether a password appears in known data breaches.</p>
     <form action="/check" method="post">
         <input type="password" name="password" placeholder="Enter a test password" required>
         <button type="submit">Check</button>
     </form>
-</body>
-</html>
+    </div>
+
+    <div class="card">
+        <h3>Stronger password tips</h3>
+        <ul>
+            <li>Use a long passphrase of several unrelated words.</li>
+            <li>Use a different password for every account.</li>
+            <li>Try a password manager.</li>
+            <li>Turn on two-factor authentication.</li>
+        </ul>
+    </div>
+
+<div class="card">
+    <h3>Can you spot a scam?</h3>
+    <p>Test yourself with five sample messages.</p>
+    <a href="/quiz">Take the phishing quiz</a>
+</div>
+{% endblock %}
