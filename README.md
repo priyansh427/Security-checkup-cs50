@@ -1,5 +1,5 @@
 # Security Checkup
-#### Video Demo: <URL HERE>
+#### Video Demo: https://youtu.be/hvUWU7D5v3k
 #### Description:
 
 Security Checkup is a Flask web application that makes basic online safety awareness simple and practical.
