@@ -33,7 +33,7 @@ def check():
 
     count = pwned_count(password)
     if count > 0:
-        return render_template("check.html", message=f"found {count} times in breaches. Consider Changing it!")
+        return render_template("check.html", message=f"Found {count} times in breaches. Consider changing it!")
 
     return render_template("check.html", message="Not found in known breaches. Way to go!")
 
